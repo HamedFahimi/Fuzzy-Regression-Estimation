@@ -35,7 +35,7 @@ public class CreateDataInExcelFile5Parameters {
     private static NonCentralT nct_y;
 //    private static NonCentralT nct_l;
 //    private static NonCentralT nct_r;
-    public static final String directoryAsAString = "C:\\Users\\HAMED FAHIMI\\Documents\\NetBeansProjects\\fuzzyRegressionEstimation\\Fuzzy-Regression-Estimation\\";
+    public static final String directoryAsAString = "C:\\Users\\LENOVO\\Documents\\NetBeansProjects\\Fuzzy-Regression-Estimation\\";
 
     public CreateDataInExcelFile5Parameters() {
 
@@ -51,7 +51,7 @@ public class CreateDataInExcelFile5Parameters {
         Beta_is = new float[numberOfUnknownParameters];
       //  Gamma_is = new float[numberOfUnknownParameters];
         for (int r = 0; r < numberOfKnownParameters; r++) {
-            Alpha_is[r] = 1f;
+            Alpha_is[r] = 1.0f;
         }
         Beta_is[0] = 0.0f;
         Beta_is[1] = 0.01f;

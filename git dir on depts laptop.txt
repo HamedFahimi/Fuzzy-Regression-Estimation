@@ -1,0 +1,1 @@
+cd "C:\Users\LENOVO\Documents\NetBeansProjects\Fuzzy-Regression-Estimation"
