@@ -152,6 +152,7 @@ public class runIterativeExperiments {
     }
 
     public void launchTheEntireExperiment(int experimentNumber) throws FileNotFoundException, IOException {
+        allFileResults.clear(); // start with no collected rows
         generateDataDependingOnTheExperiment(experimentNumber);
         String dataName;
         for (int r = 0; r < NUMBER_OF_GENERATED_INSTANCES; r++) {
@@ -163,9 +164,13 @@ public class runIterativeExperiments {
 
     public void generateDataDependingOnTheExperiment(int experimentNumber) {
         if (experimentNumber == 1) {
+            Scanner input = new Scanner(System.in);
+            float outlierFactor;
+            System.out.println("What is your outlier factor?");
+            outlierFactor = input.nextFloat();
             CreateDataInExcelFile2Parameters L1 = new CreateDataInExcelFile2Parameters();
             for (int q = 0; q < numberOfGeneratedInstances(); q++) {
-                L1.generateDataOfExperiment1(q, getNumberOfSamples());
+                L1.generateDataOfExperiment1(q, getNumberOfSamples(), outlierFactor);
             }
         } else if (experimentNumber == 2) {
             CreateDataInExcelFile5Parameters L2 = new CreateDataInExcelFile5Parameters();
@@ -669,7 +674,10 @@ public class runIterativeExperiments {
                 allFileResults.add(currentResult);
                 emptyTheListOfParameters(experimentNumber);
                 // Process file generation on the 10th result load
-                if (allFileResults.size() == NUMBER_OF_GENERATED_INSTANCES) {
+                // Rewrite the whole result file after EVERY finished instance, so the empty row and the
+                // rows below it (averages, MSE, bias) always reflect the instances done so far
+                final int instancesDone = allFileResults.size();
+                if (instancesDone > 0) {
 
                     //    if( s + 1 == numSolutions) {
                     String filename = "OptimizationResults.csv";
@@ -745,29 +753,29 @@ public class runIterativeExperiments {
 
                         // Row 13: Pure numeric Averages
                         for (int col = 0; col < totalParams; col++) {
-                            pw.print(col == 0 ? String.format("%f", columnSums[col] / NUMBER_OF_GENERATED_INSTANCES)
-                                    : String.format(",%f", columnSums[col] / NUMBER_OF_GENERATED_INSTANCES));
+                            pw.print(col == 0 ? String.format("%f", columnSums[col] / instancesDone)
+                                    : String.format(",%f", columnSums[col] / instancesDone));
                         }
                         pw.println();
                         // Row 14: Pure numeric Mean Squared Deviations from unique baselines
                         for (int col = 0; col < totalParams; col++) {
-                            double msd = columnSumSquaredDeviations[col] / NUMBER_OF_GENERATED_INSTANCES;
+                            double msd = columnSumSquaredDeviations[col] / instancesDone;
                             pw.print(col == 0 ? String.format("%f", msd) : String.format(",%f", msd));
                         }
                         pw.println();
 
                         for (int col = 0; col < totalParams; col++) {
-                            double msd = columnSumdDeviations[col] / NUMBER_OF_GENERATED_INSTANCES;
+                            double msd = columnSumdDeviations[col] / instancesDone;
                             pw.print(col == 0 ? String.format("%f", msd) : String.format(",%f", msd));
                         }
                         pw.println();
 
                         //        System.out.println("Excel file successfully created fresh with exactly 14 rows.");
+                        //        System.out.println("Excel file successfully created fresh with exactly 14 rows.");
                         // Clear the cache for clean resets next time main runs
-                        allFileResults.clear();
-
+                        // (the collected rows are kept: the next instance rewrites the file with one more row)
                     } catch (java.io.IOException e) {
-                        System.err.println("Error writing out final dynamic Excel spreadsheet matrix.");
+                        System.err.println("Could not write OptimizationResults.csv (is it open in Excel? close it): " + e.getMessage());
                     }
                 }
             }
