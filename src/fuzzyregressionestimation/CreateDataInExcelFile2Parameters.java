@@ -21,7 +21,7 @@ public class CreateDataInExcelFile2Parameters {
     private static float Beta_1;
     private static float Gamma_0;
     private static float Gamma_1;
-    private static float outlierFactor;
+  //  private static float outlierFactor;
     private static float desiredStandardDeviation;
     private static float desiredMeanY;
     private static float desiredMeanL;
@@ -41,13 +41,13 @@ public class CreateDataInExcelFile2Parameters {
 
         min_X = 100; //in the new code it will be x_1 to x_4
         max_X = 200;
-        Alpha_0 = 10f;//similar 0 to 5
-        Alpha_1 = 3f;//...
-        Beta_0 = -15f;
+        Alpha_0 = 10.0f;//similar 0 to 5
+        Alpha_1 = 3.0f;//...
+        Beta_0 = -15.0f;
         Beta_1 = 0.1f;
-        Gamma_0 = -40f;
+        Gamma_0 = -40.0f;
         Gamma_1 = 0.2f;
-        outlierFactor = 0.9f;
+     //   outlierFactor = 0.9f;
         desiredStandardDeviation = 1.0f;
         desiredMeanY = 0.0f;
         desiredMeanL = 0.0f;
@@ -64,9 +64,9 @@ public class CreateDataInExcelFile2Parameters {
         nct_r = new NonCentralT(df_r, noc_r);
     }
 
-    public String generateDataOfExperiment1(int dataFileNumber, int N) {
+    public String generateDataOfExperiment1(int dataFileNumber, int N, float outlierFactor) {
         try {
-           String filenameDir = "C:\\Users\\HAMED FAHIMI\\Documents\\NetBeansProjects\\fuzzyRegressionEstimation\\Fuzzy-Regression-Estimation\\"
+           String filenameDir = "C:\\Users\\LENOVO\\Documents\\NetBeansProjects\\Fuzzy-Regression-Estimation\\"
                    + "generatedData" + dataFileNumber + ".xls";
             try (
                 HSSFWorkbook workbook = new HSSFWorkbook()) {
