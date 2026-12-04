@@ -25,8 +25,17 @@ import org.apache.poi.ss.usermodel.Row;
 
 public class runIterativeExperiments3Improved {
 
+<<<<<<< HEAD
     // Print a progress report after every 10,000 evaluated candidates.
     private static final long PROGRESS_INTERVAL = 10_000L;
+=======
+    // Print a compact progress message every five minutes.
+    private static final long PROGRESS_INTERVAL_NANOS =
+            5L * 60L * 1_000_000_000L;
+
+    private long searchStartTime;
+    private long lastProgressTime;
+>>>>>>> 11b352ecec4cb4254b269a98cbed8fbc4ad68c5b
 
     private final int numberOfSamples;
     private final int numberOfUnknownParameters;
@@ -76,15 +85,21 @@ public class runIterativeExperiments3Improved {
     private static final java.util.List<float[]> allFileResults =
             new java.util.ArrayList<>();
 
+<<<<<<< HEAD
     // Retained from the original source.
     // The current exhaustive implementation does not use this limit.
     private static final long MAX_COMBINATIONS_TO_TRY = 1_000_000L;
+=======
+    private static final long MAX_COMBINATIONS_TO_TRY =
+            1_000_000L;
+>>>>>>> 11b352ecec4cb4254b269a98cbed8fbc4ad68c5b
 
     private static final java.util.Random sampler =
             new java.util.Random();
 
     static float[][] matrixOfData;
 
+<<<<<<< HEAD
     // private static final String DATA_FILE_NAME =
     //         "ShanghaiData-normalized-truncated.xls";
 
@@ -106,6 +121,19 @@ public class runIterativeExperiments3Improved {
 
             this.coefficients = coefficients.clone();
 
+=======
+     private static final String DATA_FILE_NAME = "ShanghaiData-test-30-rows.xls";
+
+    //private static final String DATA_FILE_NAME = "ShanghaiData-normalized-truncated.xls";
+
+    private static final class CoefficientRowGroup {
+
+        final float[] coefficients;
+        final List<Integer> originalRowIndices;
+
+        CoefficientRowGroup(float[] coefficients) {
+            this.coefficients = coefficients.clone();
+>>>>>>> 11b352ecec4cb4254b269a98cbed8fbc4ad68c5b
             this.originalRowIndices = new ArrayList<>();
         }
     }
@@ -123,7 +151,10 @@ public class runIterativeExperiments3Improved {
                 NUMBER_OF_GENERATED_INSTANCES;
 
         this.numberOfKnownParameters = numberOfKnownParameters;
+<<<<<<< HEAD
 
+=======
+>>>>>>> 11b352ecec4cb4254b269a98cbed8fbc4ad68c5b
         this.numberOfUnknownParameters = numberOfUnknownParameters;
 
         matrixOfData = new float[n][numberOfKnownParameters];
@@ -153,6 +184,7 @@ public class runIterativeExperiments3Improved {
         int[] params = getTheParametersFromInput();
 
         int n = params[0];
+<<<<<<< HEAD
 
         int NUMBER_OF_GENERATED_INSTANCES = params[1];
 
@@ -160,6 +192,12 @@ public class runIterativeExperiments3Improved {
 
         int numberOfKnownParameters = 10;
 
+=======
+        int NUMBER_OF_GENERATED_INSTANCES = params[1];
+        int experimentNumber = params[2];
+
+        int numberOfKnownParameters = 10;
+>>>>>>> 11b352ecec4cb4254b269a98cbed8fbc4ad68c5b
         int numberOfUnknownParameters = 7;
 
         runIterativeExperiments3Improved A =
@@ -192,7 +230,10 @@ public class runIterativeExperiments3Improved {
             for (File file : files) {
 
                 if (!file.delete()) {
+<<<<<<< HEAD
 
+=======
+>>>>>>> 11b352ecec4cb4254b269a98cbed8fbc4ad68c5b
                     System.out.println(
                             "Could not delete: " + file.getName());
                 }
@@ -231,7 +272,10 @@ public class runIterativeExperiments3Improved {
             float outlierFactor;
 
             System.out.println("What is your outlier factor?");
+<<<<<<< HEAD
 
+=======
+>>>>>>> 11b352ecec4cb4254b269a98cbed8fbc4ad68c5b
             outlierFactor = input.nextFloat();
 
             CreateDataInExcelFile2Parameters L1 =
@@ -255,7 +299,10 @@ public class runIterativeExperiments3Improved {
             float outlierFactor;
 
             System.out.println("What is your outlier factor?");
+<<<<<<< HEAD
 
+=======
+>>>>>>> 11b352ecec4cb4254b269a98cbed8fbc4ad68c5b
             outlierFactor = input.nextFloat();
 
             for (int q = 0; q < numberOfGeneratedInstances(); q++) {
@@ -358,7 +405,10 @@ public class runIterativeExperiments3Improved {
             throws FileNotFoundException, IOException {
 
         int i = 0;
+<<<<<<< HEAD
 
+=======
+>>>>>>> 11b352ecec4cb4254b269a98cbed8fbc4ad68c5b
         int j;
 
         FileInputStream fis =
@@ -400,8 +450,12 @@ public class runIterativeExperiments3Improved {
     }
 
     // ============================================================
+<<<<<<< HEAD
     // APPROACH A:
     // Group identical coefficient rows and reuse QR decompositions.
+=======
+    // APPROACH A: INCREMENTAL EXACT-RANK ENUMERATION
+>>>>>>> 11b352ecec4cb4254b269a98cbed8fbc4ad68c5b
     // ============================================================
 
     public void establishTheSystemOfEquationsAndSolve2(
@@ -431,10 +485,25 @@ public class runIterativeExperiments3Improved {
         CoefficientRowGroup[] selectedGroups =
                 new CoefficientRowGroup[numberOfUnknownParameters];
 
+<<<<<<< HEAD
         // counters[0] = coefficient-group combinations examined
         // counters[1] = nonsingular coefficient matrices
         // counters[2] = response combinations evaluated
         long[] counters = new long[3];
+=======
+        /*
+         * counters[0] = full-rank group combinations reaching leaf
+         * counters[1] = nonsingular complete matrices confirmed
+         * counters[2] = response combinations evaluated
+         * counters[3] = partial exact-rank tests performed
+         * counters[4] = partial selections rejected
+         * counters[5] = unexpected singular complete matrices
+         */
+        long[] counters = new long[6];
+
+        searchStartTime = System.nanoTime();
+        lastProgressTime = searchStartTime;
+>>>>>>> 11b352ecec4cb4254b269a98cbed8fbc4ad68c5b
 
         enumerateCoefficientGroupCombinations(
                 groups,
@@ -446,18 +515,51 @@ public class runIterativeExperiments3Improved {
                 bestCandidate,
                 counters);
 
+<<<<<<< HEAD
         System.out.println(
                 "Coefficient-group combinations examined: "
                 + counters[0]);
 
         System.out.println(
                 "Nonsingular coefficient matrices: "
+=======
+        long elapsedNanos = System.nanoTime() - searchStartTime;
+
+        System.out.println();
+        System.out.println("========== FINAL SEARCH REPORT ==========");
+
+        System.out.println(
+                "Full-rank coefficient-group combinations reaching leaf: "
+                + counters[0]);
+
+        System.out.println(
+                "Nonsingular complete matrices confirmed: "
+>>>>>>> 11b352ecec4cb4254b269a98cbed8fbc4ad68c5b
                 + counters[1]);
 
         System.out.println(
                 "Response combinations evaluated: "
                 + counters[2]);
 
+<<<<<<< HEAD
+=======
+        System.out.println(
+                "Partial exact-rank tests performed: "
+                + counters[3]);
+
+        System.out.println(
+                "Partial selections rejected: "
+                + counters[4]);
+
+        System.out.println(
+                "Unexpected singular complete matrices: "
+                + counters[5]);
+
+        System.out.printf(
+                "Elapsed time: %.3f seconds%n",
+                elapsedNanos / 1_000_000_000.0);
+
+>>>>>>> 11b352ecec4cb4254b269a98cbed8fbc4ad68c5b
         if (bestCandidate.bestSolIdx == -1) {
 
             System.out.println(
@@ -473,8 +575,15 @@ public class runIterativeExperiments3Improved {
                 + "; objective = "
                 + bestCandidate.globalMinO);
 
+<<<<<<< HEAD
         // The latest best was already saved whenever it improved.
         // This final call records the completed result in allFileResults.
+=======
+        System.out.println(
+                "Best h1: " + bestCandidate.bestH1
+                + "; best h2: " + bestCandidate.bestH2);
+
+>>>>>>> 11b352ecec4cb4254b269a98cbed8fbc4ad68c5b
         saveBestSolutionToResults(
                 bestCandidate.bestAlphas,
                 bestCandidate.bestBetas,
@@ -483,9 +592,12 @@ public class runIterativeExperiments3Improved {
                 true);
     }
 
+<<<<<<< HEAD
     // Create groups using coefficient columns only.
     // Response columns are deliberately excluded.
 
+=======
+>>>>>>> 11b352ecec4cb4254b269a98cbed8fbc4ad68c5b
     private List<CoefficientRowGroup> createCoefficientGroups(
             int numberOfUnknownParameters) {
 
@@ -529,8 +641,11 @@ public class runIterativeExperiments3Improved {
         return new ArrayList<>(groupedRows.values());
     }
 
+<<<<<<< HEAD
     // Enumerate combinations of distinct coefficient groups.
 
+=======
+>>>>>>> 11b352ecec4cb4254b269a98cbed8fbc4ad68c5b
     private void enumerateCoefficientGroupCombinations(
             List<CoefficientRowGroup> groups,
             CoefficientRowGroup[] selectedGroups,
@@ -566,7 +681,19 @@ public class runIterativeExperiments3Improved {
                 }
             }
 
+<<<<<<< HEAD
             if (ExactMatrixUtils.isSingular(A)) {
+=======
+            // Retain the original exact test for verification.
+            if (ExactMatrixUtils.isSingular(A)) {
+
+                counters[5]++;
+
+                System.err.println(
+                        "WARNING: Incremental rank test accepted "
+                        + "a singular complete matrix.");
+
+>>>>>>> 11b352ecec4cb4254b269a98cbed8fbc4ad68c5b
                 return;
             }
 
@@ -601,6 +728,40 @@ public class runIterativeExperiments3Improved {
 
             selectedGroups[depth] = groups.get(i);
 
+<<<<<<< HEAD
+=======
+            // Construct the partially selected coefficient matrix.
+            double[][] partialMatrix =
+                    new double[depth + 1][numberOfUnknownParameters];
+
+            for (int eq = 0; eq <= depth; eq++) {
+
+                partialMatrix[eq][0] = 1.0;
+
+                float[] coefficients =
+                        selectedGroups[eq].coefficients;
+
+                for (int var = 1;
+                        var < numberOfUnknownParameters;
+                        var++) {
+
+                    partialMatrix[eq][var] =
+                            coefficients[var - 1];
+                }
+            }
+
+            counters[3]++;
+
+            // A dependent partial selection cannot become
+            // independent by adding more rows.
+            if (!ExactMatrixUtils.hasFullRowRank(partialMatrix)) {
+
+                counters[4]++;
+
+                continue;
+            }
+
+>>>>>>> 11b352ecec4cb4254b269a98cbed8fbc4ad68c5b
             enumerateCoefficientGroupCombinations(
                     groups,
                     selectedGroups,
@@ -613,9 +774,15 @@ public class runIterativeExperiments3Improved {
         }
     }
 
+<<<<<<< HEAD
     // For a fixed coefficient matrix and its QR decomposition,
     // enumerate every possible choice of original observations.
     // Each observation contributes its own three response values.
+=======
+    // ============================================================
+    // RESPONSE-COMBINATION ENUMERATION
+    // ============================================================
+>>>>>>> 11b352ecec4cb4254b269a98cbed8fbc4ad68c5b
 
     private void enumerateResponseCombinations(
             CoefficientRowGroup[] selectedGroups,
@@ -650,11 +817,19 @@ public class runIterativeExperiments3Improved {
                     solutionIndex,
                     bestCandidate);
 
+<<<<<<< HEAD
             // Periodic progress report.
             // This counter is cumulative over the entire search.
             if (counters[2] % PROGRESS_INTERVAL == 0) {
 
                 printProgress(counters, bestCandidate);
+=======
+            long currentTime = System.nanoTime();
+
+            if (currentTime - lastProgressTime >= PROGRESS_INTERVAL_NANOS) {
+                printProgress(counters, bestCandidate, currentTime);
+                lastProgressTime = currentTime;
+>>>>>>> 11b352ecec4cb4254b269a98cbed8fbc4ad68c5b
             }
 
             return;
@@ -696,6 +871,7 @@ public class runIterativeExperiments3Improved {
 
     private void printProgress(
             long[] counters,
+<<<<<<< HEAD
             BestCandidate bestCandidate) {
 
         System.out.println();
@@ -738,10 +914,34 @@ public class runIterativeExperiments3Improved {
         System.out.println(
                 "=====================================");
 
+=======
+            BestCandidate bestCandidate,
+            long currentTime) {
+
+        long elapsedSeconds =
+                (currentTime - searchStartTime) / 1_000_000_000L;
+
+        long hours = elapsedSeconds / 3600;
+        long minutes = (elapsedSeconds % 3600) / 60;
+        long seconds = elapsedSeconds % 60;
+
+        System.out.printf(
+                "Search is still running | Elapsed: %02d:%02d:%02d"
+                + " | Response combinations: %,d",
+                hours, minutes, seconds, counters[2]);
+
+        if (bestCandidate.bestSolIdx >= 0) {
+            System.out.printf(
+                    " | Best objective: %.12f",
+                    bestCandidate.globalMinO);
+        }
+
+>>>>>>> 11b352ecec4cb4254b269a98cbed8fbc4ad68c5b
         System.out.println();
     }
 
     // ============================================================
+<<<<<<< HEAD
     // ORIGINAL CANDIDATE EVALUATION
     // ============================================================
 
@@ -861,6 +1061,150 @@ private void evaluateCandidateAndUpdateBest(
      * @param objectiveValue objective value of the current best solution
      * @param finalizeCurrentResult true when the current data file is complete
      */
+=======
+    // ORIGINAL CANDIDATE EVALUATION -- UNCHANGED
+    // ============================================================
+
+    private void evaluateCandidateAndUpdateBest(
+            float[] currentAlphas,
+            float[] currentBetas,
+            float[] currentGammas,
+            long solutionIndex,
+            BestCandidate bestCandidate) {
+
+        int M = matrixOfData[0].length;
+
+        int numX = M - 3;
+
+        double[] E = new double[numberOfSamples];
+
+        double[] prefixSum2 = new double[numberOfSamples];
+
+        for (int i = 0; i < numberOfSamples; i++) {
+
+            float sumAlphaX = 0;
+            float sumBetaX = 0;
+            float sumGammaX = 0;
+
+            float[] row = matrixOfData[i];
+
+            for (int j = 0; j < numX; j++) {
+
+                float xVal = row[j];
+
+                sumAlphaX += currentAlphas[j] * xVal;
+                sumBetaX += currentBetas[j] * xVal;
+                sumGammaX += currentGammas[j] * xVal;
+            }
+
+            E[i] = (float) (
+                    Math.abs(row[numX] - sumAlphaX)
+                    + 0.5 * Math.abs(row[numX + 1] - sumBetaX)
+                    + 0.5 * Math.abs(row[numX + 2] - sumGammaX));
+        }
+
+        Integer[] sortedIndices = new Integer[numberOfSamples];
+
+        for (int i = 0; i < numberOfSamples; i++) {
+            sortedIndices[i] = i;
+        }
+
+        Arrays.sort(
+                sortedIndices,
+                Comparator.comparingDouble(i -> E[i]));
+
+        float[] sortedE = new float[numberOfSamples];
+
+        float previousErrorSum = 0.0f;
+
+        for (int idx = 0; idx < numberOfSamples; idx++) {
+
+            int originalIndex = sortedIndices[idx];
+
+            sortedE[idx] = (float) E[originalIndex];
+
+            prefixSum2[idx] =
+                    previousErrorSum + sortedE[idx];
+
+            previousErrorSum += sortedE[idx];
+        }
+
+        double totalSumE =
+                prefixSum2[numberOfSamples - 1];
+
+        if (totalSumE < 1e-12) {
+            return;
+        }
+
+        for (int h1 = 0;
+                h1 < Math.ceil(numberOfSamples / 4.0) - 1;
+                h1++) {
+
+            boolean weNeedToProcessMoreTheCurrentLoop = true;
+
+            for (int h2 = 3 * numberOfSamples / 4;
+                    h2 < numberOfSamples
+                    && weNeedToProcessMoreTheCurrentLoop;
+                    h2++) {
+
+                int currentWindowSize =
+                        2 * (h2 - h1 + 1);
+
+                if (currentWindowSize < numberOfSamples) {
+                    continue;
+                }
+
+                double numerator;
+
+                if (h1 == 0) {
+
+                    numerator = prefixSum2[h2];
+
+                } else {
+
+                    numerator =
+                            prefixSum2[h2] - prefixSum2[h1 - 1];
+                }
+
+                double currentO =
+                        numerator / totalSumE;
+
+                if (currentO < bestCandidate.globalMinO) {
+
+                    bestCandidate.globalMinO = currentO;
+
+                    bestCandidate.bestH1 = h1;
+                    bestCandidate.bestH2 = h2;
+
+                    bestCandidate.bestSolIdx = solutionIndex;
+
+                    bestCandidate.bestAlphas =
+                            currentAlphas.clone();
+
+                    bestCandidate.bestBetas =
+                            currentBetas.clone();
+
+                    bestCandidate.bestGammas =
+                            currentGammas.clone();
+
+                    saveBestSolutionToResults(
+                            bestCandidate.bestAlphas,
+                            bestCandidate.bestBetas,
+                            bestCandidate.bestGammas,
+                            bestCandidate.globalMinO,
+                            false);
+
+                    weNeedToProcessMoreTheCurrentLoop = false;
+                }
+            }
+        }
+    }
+
+    // ============================================================
+    // RESULT WRITING -- RETAINED
+    // ============================================================
+
+>>>>>>> 11b352ecec4cb4254b269a98cbed8fbc4ad68c5b
     private void saveBestSolutionToResults(
             float[] bestAlphas,
             float[] bestBetas,
@@ -877,6 +1221,7 @@ private void evaluateCandidateAndUpdateBest(
         int pIdx = 0;
 
         // Preserve the original result-row ordering.
+<<<<<<< HEAD
 
         for (int j = 0; j < K; j++) {
 
@@ -911,11 +1256,27 @@ private void evaluateCandidateAndUpdateBest(
          *   all completed results, including the current one
          */
 
+=======
+        for (int j = 0; j < K; j++) {
+
+            currentResult[pIdx++] = bestAlphas[j];
+            currentResult[pIdx++] = bestBetas[j];
+            currentResult[pIdx++] = bestGammas[j];
+        }
+
+        if (finalizeCurrentResult) {
+            allFileResults.add(currentResult);
+        }
+
+>>>>>>> 11b352ecec4cb4254b269a98cbed8fbc4ad68c5b
         List<float[]> rowsToWrite =
                 new ArrayList<>(allFileResults);
 
         if (!finalizeCurrentResult) {
+<<<<<<< HEAD
 
+=======
+>>>>>>> 11b352ecec4cb4254b269a98cbed8fbc4ad68c5b
             rowsToWrite.add(currentResult);
         }
 
@@ -931,9 +1292,13 @@ private void evaluateCandidateAndUpdateBest(
         for (int j = 0; j < K; j++) {
 
             centralBaselines[bIdx++] = centralAlphas[j];
+<<<<<<< HEAD
 
             centralBaselines[bIdx++] = centralBetas[j];
 
+=======
+            centralBaselines[bIdx++] = centralBetas[j];
+>>>>>>> 11b352ecec4cb4254b269a98cbed8fbc4ad68c5b
             centralBaselines[bIdx++] = centralGammas[j];
         }
 
@@ -956,12 +1321,18 @@ private void evaluateCandidateAndUpdateBest(
                     new StringBuilder();
 
             for (int j = 0; j < K; j++) {
+<<<<<<< HEAD
 
+=======
+>>>>>>> 11b352ecec4cb4254b269a98cbed8fbc4ad68c5b
                 sbHeaders.append("alpha").append(j).append(",");
             }
 
             for (int j = 0; j < K; j++) {
+<<<<<<< HEAD
 
+=======
+>>>>>>> 11b352ecec4cb4254b269a98cbed8fbc4ad68c5b
                 sbHeaders.append("beta").append(j).append(",");
             }
 
@@ -1005,18 +1376,24 @@ private void evaluateCandidateAndUpdateBest(
             for (int col = 0;
                     col < totalParams - 1;
                     col++) {
+<<<<<<< HEAD
 
+=======
+>>>>>>> 11b352ecec4cb4254b269a98cbed8fbc4ad68c5b
                 pw.print(",");
             }
 
             pw.println();
 
+<<<<<<< HEAD
             /*
              * Check whether PrintWriter encountered an error.
              * PrintWriter does not automatically throw IOException
              * for every write failure.
              */
 
+=======
+>>>>>>> 11b352ecec4cb4254b269a98cbed8fbc4ad68c5b
             if (pw.checkError()) {
 
                 System.err.println(
@@ -1061,11 +1438,14 @@ private void evaluateCandidateAndUpdateBest(
         return solu;
     }
 
+<<<<<<< HEAD
     /**
      * @deprecated Candidate evaluation now occurs immediately inside
      * establishTheSystemOfEquationsAndSolve2().
      * This method is retained only to avoid breaking older callers.
      */
+=======
+>>>>>>> 11b352ecec4cb4254b269a98cbed8fbc4ad68c5b
     @Deprecated
     public void findGlobalMinimumOOptimized2(int experimentNumber) {
 
@@ -1087,18 +1467,28 @@ private void evaluateCandidateAndUpdateBest(
         int fractPart = (int) fractionalPart;
 
         fractionalPart =
+<<<<<<< HEAD
                 (float) (integerPart)
                 + (fractPart) / (float) prec;
+=======
+                (float) integerPart
+                + fractPart / (float) prec;
+>>>>>>> 11b352ecec4cb4254b269a98cbed8fbc4ad68c5b
 
         return (float) fractionalPart;
     }
 
+<<<<<<< HEAD
     /**
      * @deprecated Candidate parameter lists are no longer maintained.
      */
     @Deprecated
     public void emptyTheListOfParameters(int experimentNumber) {
 
+=======
+    @Deprecated
+    public void emptyTheListOfParameters(int experimentNumber) {
+>>>>>>> 11b352ecec4cb4254b269a98cbed8fbc4ad68c5b
         // There are no candidate lists to clear
         // in the streaming implementation.
     }
