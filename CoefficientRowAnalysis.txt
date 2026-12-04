@@ -1,0 +1,57 @@
+============================================================
+COEFFICIENT-ROW REPETITION REPORT
+Data file: ShanghaiData-normalized-10.xls
+Samples examined: 10
+Coefficient columns examined: 1 through 6 (intercept and response columns excluded)
+Total observations: 10
+Distinct coefficient-row patterns: 10
+Patterns occurring more than once: 0
+Extra duplicate observations (beyond first occurrence): 0
+Observations in repeated patterns: 0 (0.00%)
+Repeated patterns as percentage of distinct patterns: 0.00%
+Maximum frequency of one coefficient row: 1
+RESULT: No exact duplicate coefficient rows were found.
+============================================================
+
+============================================================
+COEFFICIENT-ROW REPETITION REPORT
+Data file: ShanghaiData-normalized-10.xls
+Samples examined: 147
+Coefficient columns examined: 1 through 6 (intercept and response columns excluded)
+Total observations: 147
+Distinct coefficient-row patterns: 11
+Patterns occurring more than once: 1
+Extra duplicate observations (beyond first occurrence): 136
+Observations in repeated patterns: 137 (93.20%)
+Repeated patterns as percentage of distinct patterns: 9.09%
+Maximum frequency of one coefficient row: 137
+
+Most frequent duplicate patterns (up to 20):
+1) frequency=137; zero-based data-row indices=[10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146]; coefficient values=[0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+
+Interpretation: identical coefficient rows can occur in different combinations, but this alone does not prove that complete coefficient matrices repeat.
+============================================================
+
+============================================================
+COEFFICIENT-ROW REPETITION REPORT
+Data file: ShanghaiData-normalized.xls
+Samples examined: 147
+Coefficient columns examined: 1 through 6 (intercept and response columns excluded)
+Total observations: 147
+Distinct coefficient-row patterns: 142
+Patterns occurring more than once: 5
+Extra duplicate observations (beyond first occurrence): 5
+Observations in repeated patterns: 10 (6.80%)
+Repeated patterns as percentage of distinct patterns: 3.52%
+Maximum frequency of one coefficient row: 2
+
+Most frequent duplicate patterns (up to 20):
+1) frequency=2; zero-based data-row indices=[32, 79]; coefficient values=[0.33, 0.92, 0.0, 0.25, 0.12, 0.33]
+2) frequency=2; zero-based data-row indices=[65, 75]; coefficient values=[0.22, 0.74, 0.0, 0.0, 0.12, 0.66]
+3) frequency=2; zero-based data-row indices=[60, 63]; coefficient values=[0.22, 0.46, 0.0, 0.37, 0.23, 0.66]
+4) frequency=2; zero-based data-row indices=[39, 139]; coefficient values=[0.33, 0.81, 0.0, 0.25, 0.12, 0.33]
+5) frequency=2; zero-based data-row indices=[13, 66]; coefficient values=[0.11, 0.81, 1.0, 0.25, 0.17, 0.66]
+
+Interpretation: identical coefficient rows can occur in different combinations, but this alone does not prove that complete coefficient matrices repeat.
+============================================================
+

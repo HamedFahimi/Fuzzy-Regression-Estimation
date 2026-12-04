@@ -52,7 +52,7 @@ public class runIterativeExperiments {
     private static final java.util.List<float[]> allFileResults = new java.util.ArrayList<>();
     // EXPERIMENT 2 ONLY: if the number of possible row combinations is larger than this number,
     // this many randomly chosen combinations are tried instead of all of them.
-    // (If the number of possible combinations is smaller, everything is tried exactly as before.)
+    // (If the number of possible row combinations is smaller, everything is tried exactly as before.)
     // Change this number to trade accuracy for speed and memory.
     private static final long MAX_COMBINATIONS_TO_TRY = 1_000_000L;
     private static final java.util.Random sampler = new java.util.Random();
@@ -385,10 +385,15 @@ public class runIterativeExperiments {
             // SOLVE SYSTEM & DIRECT DEPOSITION
             // =================================================
             if (!MatrixUtils.isSingular(A)) {
-                alphaSolution = solveTheSystem(A, B);
-                betaSolution = solveTheSystem(A, C);
+                // A is identical for the B, C, and (in experiment 1) D systems.
+                // Therefore, perform its QR decomposition only once for this combination.
+                RealMatrix matrixA = new Array2DRowRealMatrix(A);
+                DecompositionSolver solver = new QRDecomposition(matrixA).getSolver();
+
+                alphaSolution = solveTheSystem(solver, B);
+                betaSolution = solveTheSystem(solver, C);
                 if (experimentNumber == 1) {
-                    gammaSolution = solveTheSystem(A, D);
+                    gammaSolution = solveTheSystem(solver, D);
                 }
 
                 //test
@@ -492,10 +497,10 @@ public class runIterativeExperiments {
         //   return solutionsCorrespondingToTheParameters;
     }
 
-    public static float[] solveTheSystem(double[][] Adata, double[] bdata) {
-        RealMatrix A = new Array2DRowRealMatrix(Adata);
+    // The solver is supplied by the caller so the same QR decomposition
+    // can be reused for all right-hand sides associated with the same A.
+    public static float[] solveTheSystem(DecompositionSolver solver, double[] bdata) {
         RealVector b = new ArrayRealVector(bdata);
-        DecompositionSolver solver = new QRDecomposition(A).getSolver();
         RealVector solution = solver.solve(b);
         float[] solu = new float[solution.getDimension()];
         //      System.out.println("Solution:");
